@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập về nhà Hóa-Lý - Thầy Lâm</title>
+    
+    <!-- Tích hợp Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tích hợp MathJax để hiển thị công thức toán học -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- Font chữ Inter từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS tùy chỉnh cho các hiệu ứng và phong cách riêng -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff7ed; /* Màu nền cam rất nhạt */
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #f97316, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #f97316; /* Cam */
+            color: #ffffff; /* Trắng */
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .splash-screen {
+            background-image: linear-gradient(to top, #fed7aa, #fffbeb);
+        }
+        /* Tùy chỉnh hiệu ứng cho nút */
+        .cta-button {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Trang mở đầu (Bìa sách) -->
+    <div id="splash-screen" class="splash-screen fixed inset-0 z-50 flex flex-col items-center justify-center p-4">
+        <!-- Quảng cáo -->
+        <div id="ad-container" class="absolute top-4 right-4 bg-white p-2 rounded-lg shadow-lg max-w-xs transition-opacity duration-300">
+            <button id="close-ad-btn" class="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow-md text-gray-600 hover:text-red-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            <img src="https://i.imgur.com/HHBbLpf.png" alt="Quảng cáo" class="rounded-md">
+        </div>
+        
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl font-bold gradient-text mb-4">Bài tập về nhà Hóa-Lý</h1>
+            <p class="text-xl text-orange-800 mb-8">Thầy Lâm trình bày</p>
+            <button id="start-btn" class="cta-button rounded-full px-10 py-4 text-lg font-bold text-white bg-gradient-to-r from-orange-500 to-red-500">
+                Bắt đầu học
+            </button>
+        </div>
+    </div>
+
+    <!-- Nội dung chính của trang -->
+    <div id="main-content" class="hidden">
+        <div class="container mx-auto p-4 md:p-8">
+            <header class="text-center mb-8">
+                <h1 class="text-3xl md:text-4xl font-bold gradient-text">Vật Lý 8: Khám Phá Áp Suất</h1>
+                <p class="text-lg text-orange-700">Cùng Thầy Lâm vén màn bí mật của những lực vô hình</p>
+            </header>
+
+            <!-- Thanh điều hướng Tab -->
+            <nav class="flex justify-center flex-wrap gap-2 md:gap-4 mb-8">
+                <button data-tab="intro" class="tab-btn active px-4 py-2 md:px-6 md:py-3 rounded-lg font-semibold bg-white shadow-sm">Giới thiệu</button>
+                <button data-tab="liquid" class="tab-btn px-4 py-2 md:px-6 md:py-3 rounded-lg font-semibold bg-white shadow-sm">Áp suất chất lỏng</button>
+                <button data-tab="gas" class="tab-btn px-4 py-2 md:px-6 md:py-3 rounded-lg font-semibold bg-white shadow-sm">Áp suất khí quyển</button>
+                <button data-tab="test" class="tab-btn px-4 py-2 md:px-6 md:py-3 rounded-lg font-semibold bg-white shadow-sm">Kiểm tra</button>
+            </nav>
+
+            <!-- Các nội dung của Tab -->
+            <main>
+                <!-- Tab Giới thiệu -->
+                <div id="tab-intro" class="tab-content bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-orange-700 mb-4">Lời chào từ Thầy Lâm</h2>
+                    <p class="text-base md:text-lg leading-relaxed">
+                        Chào các em, những nhà khoa học trẻ! Các em có bao giờ tự hỏi tại sao khi lặn xuống nước sâu lại cảm thấy tức ngực, hay vì sao một chiếc cốc hút dính chặt vào mặt bàn không? Tất cả đều là do một "người khổng lồ vô hình" mang tên <strong>Áp Suất</strong> đấy.
+                        <br><br>
+                        Giống như một câu chuyện ngụ ngôn về sức mạnh của sự đoàn kết, hàng tỷ tỷ phân tử nhỏ bé của nước và không khí, khi cùng nhau tác động, có thể tạo ra một lực phi thường. Trong bài học hôm nay, thầy trò ta sẽ cùng nhau "trò chuyện" với người khổng lồ này để hiểu rõ hơn về sức mạnh và những quy luật thú vị của nó nhé!
+                    </p>
+                </div>
+
+                <!-- Tab Áp suất chất lỏng -->
+                <div id="tab-liquid" class="tab-content hidden">
+                    <div class="grid grid-cols-1 gap-8">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                            <h2 class="text-2xl font-bold text-orange-700 mb-4">1. Áp suất chất lỏng</h2>
+                            <p class="mb-4">Chất lỏng gây áp suất theo mọi phương lên đáy bình, thành bình và các vật ở trong lòng nó. Hãy tưởng tượng mỗi phân tử nước là một người tí hon, đang chen chúc và đè lên mọi thứ xung quanh!</p>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <h3 class="font-semibold text-orange-800 mb-2">Công thức tính:</h3>
+                                <p class="text-center text-xl font-mono py-2">$p = d \cdot h$</p>
+                                <ul class="list-disc list-inside">
+                                    <li>$p$: Áp suất ở đáy cột chất lỏng (Pa).</li>
+                                    <li>$d$: Trọng lượng riêng của chất lỏng (N/m³).</li>
+                                    <li>$h$: Chiều cao của cột chất lỏng (m).</li>
+                                </ul>
+                            </div>
+                            <p class="mt-4"><strong>Ví dụ:</strong> Một thùng nước cao 1.2m, trọng lượng riêng của nước là 10000 N/m³. Áp suất ở đáy thùng là $p = 10000 \cdot 1.2 = 12000$ Pa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Áp suất khí quyển -->
+                <div id="tab-gas" class="tab-content hidden">
+                    <div class="grid grid-cols-1 gap-8">
+                        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg">
+                            <h2 class="text-2xl font-bold text-orange-700 mb-4">2. Áp suất khí quyển</h2>
+                            <p class="mb-4">Trái Đất được bao bọc bởi một lớp không khí dày hàng ngàn km. Lớp không khí này, tuy nhẹ, nhưng có trọng lượng và gây ra một áp suất cực lớn lên mọi vật trên Trái Đất, gọi là áp suất khí quyển.</p>
+                            <div class="bg-orange-50 p-4 rounded-lg">
+                                <h3 class="font-semibold text-orange-800 mb-2">Thí nghiệm Tô-ri-xen-li:</h3>
+                                <p>Nhà bác học Torricelli đã chứng minh được rằng khí quyển gây ra một áp suất bằng áp suất của cột thủy ngân cao 76cm (760mmHg).</p>
+                                <p class="mt-2 text-center text-lg font-mono py-2">$p_{atm} \approx 103360$ Pa</p>
+                            </div>
+                            <p class="mt-4"><strong>Câu chuyện ngụ ngôn:</strong> Hãy tưởng tượng chúng ta đang sống dưới đáy của một "đại dương không khí". Áp suất khí quyển chính là sức nặng của cả đại dương đó đè lên vai chúng ta vậy!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab Kiểm tra -->
+                <div id="tab-test" class="tab-content hidden bg-white p-2 md:p-4 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-orange-700 mb-4 text-center">Bài tập vận dụng</h2>
+                    <div class="w-full h-[80vh] rounded-lg overflow-hidden border-2 border-orange-200">
+                        <iframe src="https://btvnsci8-20250922.netlify.app/" class="w-full h-full" frameborder="0"></iframe>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- CÁC BIẾN VÀ LỰA CHỌN PHẦN TỬ ---
+            const splashScreen = document.getElementById('splash-screen');
+            const mainContent = document.getElementById('main-content');
+            const startBtn = document.getElementById('start-btn');
+            const adContainer = document.getElementById('ad-container');
+            const closeAdBtn = document.getElementById('close-ad-btn');
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // --- XỬ LÝ SỰ KIỆN ---
+
+            // Nút bắt đầu
+            startBtn.addEventListener('click', () => {
+                splashScreen.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-500');
+                setTimeout(() => {
+                   splashScreen.classList.add('hidden');
+                }, 500);
+                mainContent.classList.remove('hidden');
+                mainContent.classList.add('opacity-100', 'transition-opacity', 'duration-500');
+            });
+
+            // Nút đóng quảng cáo
+            closeAdBtn.addEventListener('click', () => {
+                adContainer.style.display = 'none';
+            });
+
+            // Chuyển đổi Tab
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+
+                    // Cập nhật trạng thái active cho nút
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Ẩn/hiện nội dung tab
+                    tabContents.forEach(content => {
+                        if (content.id === `tab-${targetTab}`) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
